@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album Kenangan Kelas 9E</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Latar belakang Pemandangan Farm Land */
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), 
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Pembatas Buku (Bookmark Navigation) */
+        .bookmarks {
+            display: flex;
+            gap: 8px;
+            margin-bottom: -2px;
+            z-index: 10;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .bookmark-btn {
+            background: #2e7d32;
+            color: #e8f5e9;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px 12px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 -3px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            transform: translateY(4px);
+        }
+
+        .bookmark-btn:hover {
+            background: #388e3c;
+            transform: translateY(0);
+        }
+
+        .bookmark-btn.active {
+            background: #fdfbf7;
+            color: #1b5e20;
+            transform: translateY(0);
+            padding-bottom: 12px;
+        }
+
+        /* Wadah Utama Buku */
+        .book-wrapper {
+            width: 100%;
+            max-width: 850px;
+            background: #fdfbf7; /* Warna kertas krem hangat */
+            border-radius: 8px 24px 24px 8px;
+            /* Efek tumpukan halaman kertas di sisi kanan dan bawah */
+            box-shadow: 
+                -8px 0 0 #1b5e20, /* Jilid sampul keras di kiri */
+                0 15px 35px rgba(0,0,0,0.4),
+                6px 6px 0 #e6e0d4,
+                12px 12px 0 #d5cec0,
+                14px 14px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e0d8c8;
+            min-height: 540px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Efek lipatan/bayangan jilid tengah buku di sisi kiri */
+        .book-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 35px;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0.03) 60%, transparent);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Halaman Buku */
+        .page {
+            display: none;
+            padding: 45px 45px 25px 60px;
+            animation: pageFlip 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-origin: left center;
+            flex-grow: 1;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes pageFlip {
+            0% { 
+                opacity: 0; 
+                transform: perspective(1200px) rotateY(-12deg) translateX(-10px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: perspective(1200px) rotateY(0deg) translateX(0); 
+            }
+        }
+
+        /* Gaya Sampul Buku */
+        .cover-page {
+            background: radial-gradient(circle at center, #2e7d32 0%, #1b5e20 100%);
+            color: #fdfbf7;
+            text-align: center;
+            border: 12px double #a5d6a7;
+            margin: 15px 15px 15px 25px;
+            border-radius: 6px 18px 18px 6px;
+            padding: 50px 25px;
+        }
+
+        .cover-ornament {
+            font-size: 1.5rem;
+            color: #c8e6c9;
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+        }
+
+        .cover-title {
+            font-family: 'Lora', serif;
+            font-size: 2.8rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background: #fdfbf7;
+            color: #1b5e20;
+            padding: 10px 32px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .cover-quote {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: #e8f5e9;
+            font-size: 1.1rem;
+            max-width: 550px;
+            margin: 0 auto;
+            line-height: 1.7;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding: 18px 10px;
+        }
+
+        /* Gaya Halaman Isi Buku */
+        .chapter-label {
+            text-align: center;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #689f38;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .page-title {
+            font-family: 'Lora', serif;
+            text-align: center;
+            color: #1b5e20;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+        }
+
+        .page-title::after {
+            content: '✦ ✦ ✦';
+            display: block;
+            font-size: 0.9rem;
+            color: #81c784;
+            margin-top: 5px;
+            letter-spacing: 6px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+            justify-items: center;
+        }
+
+        /* Bingkai Bentuk Awan */
+        .cloud-wrapper {
+            width: 100%;
+            max-width: 320px;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .cloud-wrapper:hover {
+            transform: scale(1.05) translateY(-4px);
+        }
+
+        .photo-card {
+            background: linear-gradient(135deg, #2e7d32, #81c784);
+            padding: 9px;
+            aspect-ratio: 3 / 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            -webkit-clip-path: url(#cloud-clip);
+            clip-path: url(#cloud-clip);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            -webkit-clip-path: url(#cloud-clip);
+            clip-path: url(#cloud-clip);
+        }
+
+        /* Catatan/Kata Mutiara ala Kertas Memo */
+        .quote-box {
+            background: #f4f1ea;
+            border-left: 4px solid #2e7d32;
+            border-right: 4px solid #2e7d32;
+            padding: 18px 25px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.03);
+        }
+
+        .quote-text {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: #2e5a31;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* Footer Navigasi Balik Halaman */
+        .book-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px 20px 60px;
+            border-top: 1px dashed #d5cec0;
+            color: #5d574f;
+            font-size: 0.9rem;
+        }
+
+        .turn-btn {
+            background: transparent;
+            border: 1px solid #2e7d32;
+            color: #2e7d32;
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.25s ease;
+        }
+
+        .turn-btn:hover:not(:disabled) {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .turn-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .page-number {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        /* --- Modal/Lightbox Fullscreen Image Style --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            object-fit: contain;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #4caf50;
+        }
+
+        @media (max-width: 600px) {
+            .cover-title { font-size: 2rem; }
+            .page { padding: 30px 20px 20px 35px; }
+            .cover-page { margin: 10px 10px 10px 20px; padding: 35px 15px; }
+            .book-footer { padding: 12px 20px 15px 35px; }
+            .bookmark-btn { padding: 8px 14px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Definisi Bentuk Awan SVG -->
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <clipPath id="cloud-clip" clipPathUnits="objectBoundingBox">
+                <path d="M 0.24,0.92 
+                         C 0.09,0.92 0.02,0.80 0.04,0.65 
+                         C 0.05,0.52 0.14,0.44 0.24,0.44 
+                         C 0.25,0.22 0.39,0.08 0.55,0.10 
+                         C 0.69,0.12 0.78,0.24 0.80,0.38 
+                         C 0.91,0.40 0.98,0.52 0.96,0.68 
+                         C 0.94,0.82 0.85,0.92 0.72,0.92 
+                         Z" />
+            </clipPath>
+        </defs>
+    </svg>
+
+    <!-- Pembatas Halaman Buku (Bookmark Tabs) -->
+    <div class="bookmarks">
+        <button class="bookmark-btn active" onclick="goToPage(0)">Sampul</button>
+        <button class="bookmark-btn" onclick="goToPage(1)">Kelas 7</button>
+        <button class="bookmark-btn" onclick="goToPage(2)">Kelas 8</button>
+        <button class="bookmark-btn" onclick="goToPage(3)">Kelas 9</button>
+    </div>
+
+    <!-- Wadah Buku -->
+    <div class="book-wrapper">
+        
+        <!-- Halaman 0: Sampul Buku -->
+        <div class="page cover-page active">
+            <div class="cover-ornament">❖ ❖ ❖</div>
+            <h1 class="cover-title">ALBUM KENANGAN</h1>
+            <div class="cover-badge">KELAS 9E</div>
+            <p class="cover-quote">"Setiap detik perjalanan adalah kenangan, dan setiap kenangan adalah bagian terindah dari kisah kita."</p>
+        </div>
+
+        <!-- Halaman 1: Kelas 7 -->
+        <div class="page">
+            <div class="chapter-label">Bab Pertama</div>
+            <h2 class="page-title">Kelas 7</h2>
+            <div class="gallery">
+                <div class="cloud-wrapper">
+                    <div class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=800&auto=format&fit=crop" alt="Pemandangan Pegunungan dan Danau" onclick="openModal(this.src)">
+                    </div>
+                </div>
+                <div class="cloud-wrapper">
+                    <div class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=800&auto=format&fit=crop" alt="Pemandangan Lembah Hijau" onclick="openModal(this.src)">
+                    </div>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p class="quote-text">"Awal dari sebuah kisah. Dari belum saling kenal, hingga akhirnya kita melangkah bersama menuju masa depan."</p>
+            </div>
+        </div>
+
+        <!-- Halaman 2: Kelas 8 -->
+        <div class="page">
+            <div class="chapter-label">Bab Kedua</div>
+            <h2 class="page-title">Kelas 8</h2>
+            <div class="gallery">
+                <div class="cloud-wrapper">
+                    <div class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=800&auto=format&fit=crop" alt="Pemandangan Hutan dan Matahari" onclick="openModal(this.src)">
+                    </div>
+                </div>
+                <div class="cloud-wrapper">
+                    <div class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=800&auto=format&fit=crop" alt="Pemandangan Hutan Rindang" onclick="openModal(this.src)">
+                    </div>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p class="quote-text">"Kebersamaan yang kian erat, tawa dan perjuangan bersama mengukir kenangan manis yang tak terlupakan."</p>
+            </div>
+        </div>
+
+        <!-- Halaman 3: Kelas 9 -->
+        <div class="page">
+            <div class="chapter-label">Bab Terakhir</div>
+            <h2 class="page-title">Kelas 9</h2>
+            <div class="gallery">
+                <div class="cloud-wrapper">
+                    <div class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=800&auto=format&fit=crop" alt="Pemandangan Bukit Berkabut" onclick="openModal(this.src)">
+                    </div>
+                </div>
+                <div class="cloud-wrapper">
+                    <div class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=800&auto=format&fit=crop" alt="Pemandangan Danau dan Tebing" onclick="openModal(this.src)">
+                    </div>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p class="quote-text">"Puncak dari kebersamaan kita. Perpisahan bukan akhir dari segalanya, melainkan awal dari perjuangan baru."</p>
+            </div>
+        </div>
+
+        <!-- Navigasi Bawah Buku -->
+        <div class="book-footer">
+            <button class="turn-btn" id="prevBtn" onclick="changePage(-1)" disabled>&#8592; Sebelumnya</button>
+            <span class="page-number" id="pageIndicator">Sampul Buku</span>
+            <button class="turn-btn" id="nextBtn" onclick="changePage(1)">Buka Halaman &#8594;</button>
+        </div>
+    </div>
+
+    <!-- Modal Memperbesar Gambar Fullscreen -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="fullImage" onclick="event.stopPropagation()">
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const bookmarks = document.querySelectorAll('.bookmark-btn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const pageNames = ['Sampul Buku', 'Halaman 1 dari 3', 'Halaman 2 dari 3', 'Halaman 3 dari 3'];
+
+        function goToPage(index) {
+            if (index < 0 || index >= pages.length) return;
+            currentPage = index;
+
+            // Tampilkan halaman aktif
+            pages.forEach((page, i) => {
+                page.classList.toggle('active', i === currentPage);
+            });
+
+            // Perbarui status pembatas buku (bookmark)
+            bookmarks.forEach((btn, i) => {
+                btn.classList.toggle('active', i === currentPage);
+            });
+
+            // Perbarui tombol navigasi bawah & nomor halaman
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === pages.length - 1;
+            nextBtn.innerHTML = currentPage === 0 ? 'Buka Halaman &#8594;' : 'Berikutnya &#8594;';
+            pageIndicator.textContent = pageNames[currentPage];
+        }
+
+        function changePage(step) {
+            goToPage(currentPage + step);
+        }
+
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const fullImg = document.getElementById('fullImage');
+            fullImg.src = imageSrc;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
